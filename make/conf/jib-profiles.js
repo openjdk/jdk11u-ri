@@ -357,8 +357,8 @@ var getJibProfilesCommon = function (input, data) {
         };
     };
 
-    common.boot_jdk_version = "11.0.30";
-    common.boot_jdk_buildnumber = "7";
+    common.boot_jdk_version = "11.0.33.1";
+    common.boot_jdk_buildnumber = "4";
     common.boot_jdk_home = input.get("boot_jdk", "home_path") + "/jdk-"
         + common.boot_jdk_version
         + (input.build_os == "macosx" ? ".jdk/Contents/Home" : "");
