@@ -386,7 +386,7 @@ var getJibProfilesProfiles = function (input, common, data) {
             target_cpu: "x64",
             dependencies: ["devkit", "graphviz", "pandoc", "graalunit_lib"],
             configure_args: concat(common.configure_args_64bit,
-                "--enable-full-docs", "--with-zlib=system"),
+                "--enable-full-docs", "--with-zlib=system", "--disable-dtrace"),
             default_make_targets: ["docs-bundles"],
         },
 
@@ -396,7 +396,7 @@ var getJibProfilesProfiles = function (input, common, data) {
             build_cpu: "x64",
             dependencies: ["devkit"],
             configure_args: concat(common.configure_args_32bit,
-                "--with-jvm-variants=minimal,server", "--with-zlib=system"),
+                "--with-jvm-variants=minimal,server", "--with-zlib=system", "--disable-dtrace"),
         },
 
         "macosx-x64": {
