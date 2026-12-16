@@ -64,21 +64,40 @@ import java.util.Objects;
  * new shared secret and key encapsulation message.
  * <p>
  *
- * Example using a provider-supplied {@code KEM} and a compatible key pair,
- * with default algorithm parameters:
+ * Example operation using a fictitious {@code KEM} algorithm {@code ABC}:
  * <pre>{@code
- *    static void example(KEM kem, KeyPair kp) throws GeneralSecurityException {
- *        // Sender side
- *        KEM.Encapsulated encapsulated =
- *                kem.newEncapsulator(kp.getPublic()).encapsulate();
- *        SecretKey k1 = encapsulated.key();
+ *     // Receiver side
+ *     KeyPairGenerator g = KeyPairGenerator.getInstance("ABC");
+ *     KeyPair kp = g.generateKeyPair();
+ *     publishKey(kp.getPublic());
  *
- *        // Receiver side
- *        SecretKey k2 = kem.newDecapsulator(kp.getPrivate())
- *                .decapsulate(encapsulated.encapsulation());
+ *     // Sender side
+ *     KEM senderKEM = KEM.getInstance("ABC");
+ *     PublicKey receiverPublicKey = retrieveKey();
+ *     ABCKEMParameterSpec senderSpec = new ABCKEMParameterSpec(args);
+ *     KEM.Encapsulator e = senderKEM.newEncapsulator(
+ *             receiverPublicKey, senderSpec, null);
+ *     KEM.Encapsulated enc = e.encapsulate();
+ *     SecretKey senderSecret = enc.key();
  *
- *        assert Arrays.equals(k1.getEncoded(), k2.getEncoded());
- *    }
+ *     sendBytes(enc.encapsulation());
+ *     sendBytes(enc.params());
+ *
+ *     // Receiver side
+ *     byte[] ciphertext = receiveBytes();
+ *     byte[] params = receiveBytes();
+ *
+ *     KEM receiverKEM = KEM.getInstance("ABC");
+ *     AlgorithmParameters algParams =
+ *             AlgorithmParameters.getInstance("ABC");
+ *     algParams.init(params);
+ *     ABCKEMParameterSpec receiverSpec =
+ *             algParams.getParameterSpec(ABCKEMParameterSpec.class);
+ *     KEM.Decapsulator d =
+ *             receiverKEM.newDecapsulator(kp.getPrivate(), receiverSpec);
+ *     SecretKey receiverSecret = d.decapsulate(ciphertext);
+ *
+ *     // senderSecret and receiverSecret should now be equal.
  * }</pre>
  *
  * @apiNote This class is defined in Java SE 11 Maintenance Release 4.
