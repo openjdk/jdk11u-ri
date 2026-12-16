@@ -52,9 +52,9 @@ import java.security.spec.AlgorithmParameterSpec;
  * methods at the same time.
  * <p>
  * {@code EncapsulatorSpi} and {@code DecapsulatorSpi} implementations must also
- * be immutable. It must be safe to invoke multiple {@code encapsulate} and
- * {@code decapsulate} methods at the same time. Each invocation of
- * {@code encapsulate} should generate a new shared secret and key
+ * be immutable. It must be safe to invoke multiple {@code engineEncapsulate} and
+ * {@code engineDecapsulate} methods at the same time. Each invocation of
+ * {@code engineEncapsulate} should generate a new shared secret and key
  * encapsulation message.
  * <p>
  * For example,
@@ -124,7 +124,7 @@ public interface KEMSpi {
          * encapsulation message that is returned in an {@link KEM.Encapsulated} object.
          * <p>
          * An implementation must support the case where {@code from} is 0,
-         * {@code to} is the same as the return value of {@code secretSize()},
+         * {@code to} is the same as the return value of {@code engineSecretSize()},
          * and {@code algorithm} is "Generic".
          *
          * @param from the initial index of the shared secret byte array
@@ -136,7 +136,7 @@ public interface KEMSpi {
          *          the shared secret as a key with the specified algorithm,
          *          key encapsulation message, and optional parameters.
          * @throws IndexOutOfBoundsException if {@code from < 0},
-         *     {@code from > to}, or {@code to > secretSize()}
+         *     {@code from > to}, or {@code to > engineSecretSize()}
          * @throws NullPointerException if {@code algorithm} is {@code null}
          * @throws UnsupportedOperationException if the combination of
          *          {@code from}, {@code to}, and {@code algorithm}
@@ -180,12 +180,12 @@ public interface KEMSpi {
          * encapsulation message.
          * <p>
          * An implementation must support the case where {@code from} is 0,
-         * {@code to} is the same as the return value of {@code secretSize()},
+         * {@code to} is the same as the return value of {@code engineSecretSize()},
          * and {@code algorithm} is "Generic".
          *
          * @param encapsulation the key encapsulation message from the sender.
          *          The size must be equal to the value returned by
-         *          {@link #engineEncapsulationSize()} ()}, or a
+         *          {@link #engineEncapsulationSize()}, or a
          *          {@code DecapsulateException} must be thrown.
          * @param from the initial index of the shared secret byte array
          *          to be returned, inclusive
@@ -197,7 +197,7 @@ public interface KEMSpi {
          * @throws DecapsulateException if an error occurs during the
          *          decapsulation process
          * @throws IndexOutOfBoundsException if {@code from < 0},
-         *          {@code from > to}, or {@code to > secretSize()}
+         *          {@code from > to}, or {@code to > engineSecretSize()}
          * @throws NullPointerException if {@code encapsulation} or
          *          {@code algorithm} is {@code null}
          * @throws UnsupportedOperationException if the combination of

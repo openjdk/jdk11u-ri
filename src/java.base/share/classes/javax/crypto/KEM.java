@@ -655,7 +655,7 @@ public final class KEM {
      *
      * @param publicKey the receiver's public key, must not be {@code null}
      * @param secureRandom the source of randomness for encapsulation.
-     *                     If {@code} null, a default one from the
+     *                     If {@code null}, a default one from the
      *                     implementation will be used.
      * @return the encapsulator for this key
      * @throws InvalidKeyException if {@code publicKey} is {@code null} or invalid
@@ -692,7 +692,7 @@ public final class KEM {
      * @param publicKey the receiver's public key, must not be {@code null}
      * @param spec the optional parameter, can be {@code null}
      * @param secureRandom the source of randomness for encapsulation.
-     *                     If {@code} null, a default one from the
+     *                     If {@code null}, a default one from the
      *                     implementation will be used.
      * @return the encapsulator for this key
      * @throws InvalidAlgorithmParameterException if {@code spec} is invalid
