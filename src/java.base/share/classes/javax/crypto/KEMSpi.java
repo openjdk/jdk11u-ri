@@ -85,7 +85,7 @@ import java.security.spec.AlgorithmParameterSpec;
  *         }
  *
  *         {@literal @}Override
- *         public KEM.Encapsulated encapsulate(int from, int to, String algorithm) {
+ *         public KEM.Encapsulated engineEncapsulate(int from, int to, String algorithm) {
  *             byte[] encapsulation;
  *             byte[] secret;
  *             // calculating...

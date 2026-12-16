@@ -64,24 +64,21 @@ import java.util.Objects;
  * new shared secret and key encapsulation message.
  * <p>
  *
- * Example:
+ * Example using a provider-supplied {@code KEM} and a compatible key pair,
+ * with default algorithm parameters:
  * <pre>{@code
- *    // Receiver side
- *    var kpg = KeyPairGenerator.getInstance("X25519");
- *    var kp = kpg.generateKeyPair();
+ *    static void example(KEM kem, KeyPair kp) throws GeneralSecurityException {
+ *        // Sender side
+ *        KEM.Encapsulated encapsulated =
+ *                kem.newEncapsulator(kp.getPublic()).encapsulate();
+ *        SecretKey k1 = encapsulated.key();
  *
- *    // Sender side
- *    var kem1 = KEM.getInstance("DHKEM");
- *    var sender = kem1.newEncapsulator(kp.getPublic());
- *    var encapsulated = sender.encapsulate();
- *    var k1 = encapsulated.key();
+ *        // Receiver side
+ *        SecretKey k2 = kem.newDecapsulator(kp.getPrivate())
+ *                .decapsulate(encapsulated.encapsulation());
  *
- *    // Receiver side
- *    var kem2 = KEM.getInstance("DHKEM");
- *    var receiver = kem2.newDecapsulator(kp.getPrivate());
- *    var k2 = receiver.decapsulate(encapsulated.encapsulation());
- *
- *    assert Arrays.equals(k1.getEncoded(), k2.getEncoded());
+ *        assert Arrays.equals(k1.getEncoded(), k2.getEncoded());
+ *    }
  * }</pre>
  *
  * @apiNote This class is defined in Java SE 11 Maintenance Release 4.
@@ -529,11 +526,7 @@ public final class KEM {
     /**
      * Returns a {@code KEM} object that implements the specified algorithm.
      *
-     * @param algorithm the name of the KEM algorithm.
-     *          See the {@code KEM} section in the <a href=
-     *          "{@docRoot}/../specs/security/standard-names.html#kem-algorithms">
-     *          Java Security Standard Algorithm Names Specification</a>
-     *          for information about standard KEM algorithm names.
+     * @param algorithm the name of the KEM algorithm
      * @return the new {@code KEM} object
      * @throws NoSuchAlgorithmException if no {@code Provider} supports a
      *         {@code KEM} implementation for the specified algorithm
@@ -563,11 +556,7 @@ public final class KEM {
      * Returns a {@code KEM} object that implements the specified algorithm
      * from the specified security provider.
      *
-     * @param algorithm the name of the KEM algorithm.
-     *          See the {@code KEM} section in the <a href=
-     *          "{@docRoot}/../specs/security/standard-names.html#kem-algorithms">
-     *          Java Security Standard Algorithm Names Specification</a>
-     *          for information about standard KEM algorithm names.
+     * @param algorithm the name of the KEM algorithm
      * @param provider the provider. If {@code null}, this method is equivalent
      *                 to {@link #getInstance(String)}.
      * @return the new {@code KEM} object
@@ -594,11 +583,7 @@ public final class KEM {
      * Returns a {@code KEM} object that implements the specified algorithm
      * from the specified security provider.
      *
-     * @param algorithm the name of the KEM algorithm.
-     *          See the {@code KEM} section in the <a href=
-     *          "{@docRoot}/../specs/security/standard-names.html#kem-algorithms">
-     *          Java Security Standard Algorithm Names Specification</a>
-     *          for information about standard KEM algorithm names.
+     * @param algorithm the name of the KEM algorithm
      * @param provider the provider. If {@code null}, this method is equivalent
      *                 to {@link #getInstance(String)}.
      * @return the new {@code KEM} object
