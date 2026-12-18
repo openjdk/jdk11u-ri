@@ -34,6 +34,7 @@ public class Launcher {
                 .start()
                 .output()
                 .stdoutShouldContain("Hello")
-                .stderrShouldContain("World");
+                .stderrShouldContain("World")
+                .shouldHaveExitValue(0);
     }
 }

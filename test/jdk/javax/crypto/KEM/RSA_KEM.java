@@ -239,7 +239,6 @@ public class RSA_KEM {
         }
 
         static RSAKEMParameterSpec decode(byte[] der) throws IOException {
-            System.out.println(new HexDumpEncoder().encodeBuffer(der));
             String kdfAlg, encAlg, hashAlg;
             int kdfLen;
             byte[] fixedInfo;
